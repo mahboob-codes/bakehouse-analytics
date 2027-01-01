@@ -1,0 +1,15 @@
+
+resources:
+  jobs:
+    sales_etl_job:
+      name: "Bakehouse Sales ETL"
+
+      tasks:
+        - task_key: sales_etl_notebook
+
+          notebook_task:
+            notebook_path: ../src/sample_notebook.ipynb
+
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
